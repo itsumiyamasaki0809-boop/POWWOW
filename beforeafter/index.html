@@ -434,7 +434,7 @@ const $ = id => document.getElementById(id);
 const C = {before:"#9C6B84", after:"#E91E63", ink:"#4A041E", ok:"#2f8f6a", warn:"#c9821c"};
 const LOGO = new Image(); LOGO.src = "powwow-logo.png";
 // 古い版がブラウザに残っていたら、最新版に自動で切り替える
-const APP_VER = "20261201-1545";
+const APP_VER = "20261201-1555";
 fetch(location.pathname + "?nc=" + Date.now(), {cache:"no-store"}).then(r=>r.text()).then(t=>{
   const m = t.match(/const APP_VER = "([^"]+)"/);
   if (m && m[1] !== APP_VER && !sessionStorage.getItem("reloaded-"+m[1])) {
@@ -1607,9 +1607,9 @@ function careFlowHtml(mode){
       ${item("50代","case50-before.jpg","case50-after.jpg","ふけ顔・顔色が悪い・たるみ・疲れ顔","表情が明るい・目がぱっちり・たるみがきゅっと！・小顔")}
     </div>
     <p class="gallery-note">顔だけでなく、土台の仙骨から3ヶ月かけて整えた結果です。</p>` : ""}
-    <div class="care-chart-section"><h2 class="section-title">3ヶ月で、根本から変わる。</h2>
+    ${mode==="face" ? `    <div class="care-chart-section"><h2 class="section-title">3ヶ月で、根本から変わる。</h2>
       <ul class="care-points"><li>その場かぎりのリラクゼーションではない</li><li>体は<b>3ヶ月</b>かけて変わる</li><li>年齢に関係なく、今からで遅くない</li></ul>
-      <div class="care-chart-img-wrap"><img src="care-chart.png" alt="継続的なケアによる変化のイメージ図：土台期・調整期・メンテナンス期"></div></div>
+      <div class="care-chart-img-wrap"><img src="care-chart.png" alt="継続的なケアによる変化のイメージ図：土台期・調整期・メンテナンス期"></div></div>` : ""}
     <div class="staff-banner"><div class="staff-banner-inner"><div class="staff-banner-eyebrow">STEP 1 — TODAY</div>
       <p class="staff-banner-text">今から、<span class="accent">1回目の施術</span>が始まります。<span class="sub">これはただのリラックス体験ではありません。</span>一緒に<span class="accent">改善</span>していきましょう。<br><br>よろしくお願いします。</p></div></div>
     <div style="text-align:center;padding-bottom:20px"><button class="btn pri" id="toAfter2" style="min-height:56px;padding:0 28px;font-size:17px">施術へ進む（After撮影へ）</button></div>
