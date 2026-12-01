@@ -434,7 +434,7 @@ const $ = id => document.getElementById(id);
 const C = {before:"#9C6B84", after:"#E91E63", ink:"#4A041E", ok:"#2f8f6a", warn:"#c9821c"};
 const LOGO = new Image(); LOGO.src = "powwow-logo.png";
 // 古い版がブラウザに残っていたら、最新版に自動で切り替える
-const APP_VER = "20261124-1505";
+const APP_VER = "20261201-1545";
 fetch(location.pathname + "?nc=" + Date.now(), {cache:"no-store"}).then(r=>r.text()).then(t=>{
   const m = t.match(/const APP_VER = "([^"]+)"/);
   if (m && m[1] !== APP_VER && !sessionStorage.getItem("reloaded-"+m[1])) {
@@ -913,12 +913,15 @@ function drawGuide(W,H){
   if (S.mode!=="face"){ // 人型シルエットのガイド（足元を下の線に、頭を上に合わせる）
     const img = guideImg(S.view);
     if (img.complete && img.naturalWidth){
-      const k = H*.95/420, gx = W/2 - (S.view==="side"?92:100)*k, gy = H*.95 - 418*k;
-      ctx.save(); ctx.globalAlpha = .85; ctx.drawImage(img, gx, gy, 200*k, 440*k); ctx.restore();
+      const k = H*.95/420, gy = H*.95 - 418*k;
+      ctx.save(); ctx.globalAlpha = .85;
+      if (S.view==="side"){ ctx.translate(W/2,0); ctx.scale(-1,1); ctx.drawImage(img, -92*k, gy, 200*k, 440*k); } // 左向きのシルエット
+      else ctx.drawImage(img, W/2-100*k, gy, 200*k, 440*k);
+      ctx.restore();
     }
     const fs = Math.max(14, H/36);
     ctx.save(); ctx.font = `700 ${fs}px "Noto Serif JP",sans-serif`; ctx.fillStyle="rgba(255,255,255,.9)"; ctx.textAlign="left";
-    ctx.fillText(S.view==="side" ? "右向きに立ち、シルエットに体を合わせてください" : "正面を向き、シルエットに体を合わせてください", fs*.8, H*.95-fs*.6);
+    ctx.fillText(S.view==="side" ? "左向きに立ち、シルエットに体を合わせてください" : "正面を向き、シルエットに体を合わせてください", fs*.8, H*.95-fs*.6);
     ctx.restore();
   }
 }
@@ -991,7 +994,7 @@ function renderUI(){
   $("tCheck").setAttribute("aria-pressed", sc==="check");
   $("tResult").setAttribute("aria-pressed", sc==="result");
   $("viewSeg").style.display = "none";
-  $("viewTitle").textContent = S.mode==="face" ? "小顔：正面で撮影（真顔・髪を耳にかける）" : "姿勢：真横（右向き）で撮影";
+  $("viewTitle").textContent = S.mode==="face" ? "小顔：正面で撮影（真顔・髪を耳にかける）" : "姿勢：真横（左向き）で撮影";
   document.querySelectorAll("#viewSeg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.v===S.view));
   $("phB").setAttribute("aria-pressed", S.phase==="before"); $("phA").setAttribute("aria-pressed", S.phase==="after");
   const sh=$("shoot"), done=!!S.shots[key()]; sh.textContent = `${S.phase==="before"?"Before":"After"}（${S.mode==="face"?"小顔":S.view==="front"?"正面":"側面"}）を${done?"撮り直す":"撮影"}`; sh.classList.toggle("after", S.phase==="after");
@@ -1603,12 +1606,7 @@ function careFlowHtml(mode){
       ${item("40代","case40-before.jpg","case40-after.jpg","二重アゴ・もたつき・たるみ・だるさ・疲れ顔","表情が明るい・目がぱっちり・たるみがきゅっと！二重あごスッキリ")}
       ${item("50代","case50-before.jpg","case50-after.jpg","ふけ顔・顔色が悪い・たるみ・疲れ顔","表情が明るい・目がぱっちり・たるみがきゅっと！・小顔")}
     </div>
-    <p class="gallery-note">顔だけでなく、土台の仙骨から3ヶ月かけて整えた結果です。</p>` : `<p class="reason-question">どちらの姿勢で生活したいですか？</p>
-    <div class="bodypair">
-      <figure><span class="ba-tag ba-tag-before">施術前</span><img src="body-before.jpg" alt="施術前の姿勢（横向き）"><figcaption class="before-state">背中の丸み・頭が前に出る・下腹ぽっこり</figcaption></figure>
-      <figure><span class="ba-tag ba-tag-after">施術後</span><img src="body-after.jpg" alt="施術後の姿勢（横向き）"><figcaption class="after-state">背すじが伸びる・お腹すっきり・ヒップの位置が上がる</figcaption></figure>
-    </div>
-    <p class="gallery-note">土台の仙骨から整えると、きれいな姿勢が自然に続きます。</p>`}
+    <p class="gallery-note">顔だけでなく、土台の仙骨から3ヶ月かけて整えた結果です。</p>` : ""}
     <div class="care-chart-section"><h2 class="section-title">3ヶ月で、根本から変わる。</h2>
       <ul class="care-points"><li>その場かぎりのリラクゼーションではない</li><li>体は<b>3ヶ月</b>かけて変わる</li><li>年齢に関係なく、今からで遅くない</li></ul>
       <div class="care-chart-img-wrap"><img src="care-chart.png" alt="継続的なケアによる変化のイメージ図：土台期・調整期・メンテナンス期"></div></div>
